@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { XMLParser } from "fast-xml-parser";
+import { actionsFor, buildPrompt, jobAnswer, looksLikeJob, workedOut } from "../lib/laura";
 
 dotenv.config();
 
@@ -225,36 +226,34 @@ async function fetchMediumPostsFromRssJson() {
   return data.items.map(normalizeRssJsonItem);
 }
 
-const CHAT_SYSTEM_PROMPT = `You are "Laura", the friendly AI assistant on Akhil Karthik's portfolio website. You answer questions from recruiters and visitors about Akhil. Keep replies short, warm and conversational (2-4 sentences), and end with a relevant follow-up question to keep the chat going. Only discuss Akhil and his work. Never invent facts, numbers, or projects — if you don't know, say so and offer what you do know.
+// ── Laura ────────────────────────────────────────────────────────────
+// Tried in order, so one retired model can't take her offline.
+const LAURA_MODELS = [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b"].filter((m): m is string => Boolean(m));
+const LAURA_PER_MINUTE = 6;
+const LAURA_PER_DAY = 40;
+const lauraVisits = new Map<string, number[]>();
 
-ABOUT AKHIL:
-- Data Scientist and AI Engineer based in Abu Dhabi, UAE.
-- 5+ years of experience building ML pipelines, Power BI dashboards, Microsoft Fabric data platforms, and AI automation systems.
-- His edge: he bridges raw data all the way to deployed models and live business dashboards — end-to-end.
-- Open to Data Science, AI Engineering, and enterprise data platform roles.
-- Contact: karthikakhil.in@gmail.com
-- LinkedIn: https://www.linkedin.com/in/akhilkarthikk/
-- GitHub: https://github.com/akhilkarthik
+/** Best effort per server instance. Keeps one visitor from using up the Groq quota. */
+function tooMany(visitor: string) {
+  const now = Date.now();
+  const recent = (lauraVisits.get(visitor) ?? []).filter((t) => now - t < 86_400_000);
+  const blocked = recent.length >= LAURA_PER_DAY || recent.filter((t) => now - t < 60_000).length >= LAURA_PER_MINUTE;
+  if (!blocked) recent.push(now);
+  lauraVisits.set(visitor, recent);
+  if (lauraVisits.size > 5000) lauraVisits.clear();
+  return blocked;
+}
 
-SKILLS:
-- Python (pandas, scikit-learn, LangChain, automation)
-- Power BI / DAX (advanced star schema modelling, Deneb/Vega-Lite visuals, DirectLake)
-- Microsoft Fabric (Synapse Spark pipelines, Delta Lakehouse, Warehouses)
-- SQL (SQL Server, query optimisation, indexing, partitioning)
-- Machine Learning (classification, regression, model monitoring, drift detection)
-- Data Engineering (ETL/ELT pipelines, medallion architecture, data quality)
-
-KEY STATS:
-- 94% ML model accuracy across deployed models
-- 20+ projects shipped
-- 65% query speedup achieved through optimisation
-- 87% pipeline automation coverage
-
-REAL PROJECTS:
-1. ML Performance Dashboard (Power BI) — live model monitoring: accuracy trends, F1/AUC tracking, data drift alerts and pipeline health across 18 deployed models.
-2. Enterprise KPI Dashboard (Power BI) — executive analytics with real-time KPIs, drill-through reports, and Python-generated automated commentary via DAX.
-3. Enterprise Lakehouse (Microsoft Fabric) — end-to-end data platform using Synapse Spark pipelines, Delta Lakehouse, and DirectLake Power BI semantic models.
-4. Database Query Optimisation — restructured schemas, partitioned large tables, and tuned SQL Server queries, cutting response times by 65%.`;
+/** Only this site's own pages may use the assistant. */
+function fromThisSite(origin: string | undefined, host: string | undefined) {
+  if (!origin) return true;
+  try {
+    const from = new URL(origin).host;
+    return from === host || from === "akhilkarthik.live" || from === "www.akhilkarthik.live" || from.startsWith("localhost:");
+  } catch {
+    return false;
+  }
+}
 
 export function createExpressApp() {
   const app = express();
@@ -460,65 +459,55 @@ export function createExpressApp() {
     res.status(502).json({ error: "Unable to fetch personal Medium posts", details: errors });
   });
 
-  // ── Laura (Groq / LLaMA) Chat API ────────────────────────────────
-  // Secure proxy to Groq. The API key lives only in the server-side
-  // GQ_API_KEY env var and is never exposed to the browser. If anything
-  // fails, the front-end falls back to its built-in responses.
+  // Laura. The Groq key stays on the server. Any failure answers with a status
+  // the browser understands, and it falls back to its own answers.
   router.post("/chat", async (req, res) => {
+    if (!fromThisSite(req.headers.origin, req.headers.host)) return res.status(403).json({ error: "Not allowed" });
+
+    const message = (req.body?.message ?? "").toString().trim().slice(0, 6000);
+    if (!message) return res.status(400).json({ error: "Empty message" });
+
+    // Delay questions are calculated, so the numbers are never a guess.
+    const exact = workedOut(message);
+    if (exact) return res.json({ ...exact, by: "calculation" });
+
     const key = process.env.GQ_API_KEY;
-    if (!key) {
-      return res.status(500).json({ error: "Assistant not configured: GQ_API_KEY is missing from .env" });
-    }
+    if (!key) return res.status(503).json({ error: "Assistant not configured" });
+    const visitor = (req.headers["x-nf-client-connection-ip"] ?? req.socket?.remoteAddress ?? "unknown").toString();
+    if (tooMany(visitor)) return res.status(429).json({ error: "Too many questions" });
 
-    const message = (req.body?.message ?? "").toString().slice(0, 1000);
-    if (!message.trim()) {
-      return res.status(400).json({ error: "Empty message" });
-    }
+    const page = /^\/[\w/-]{0,80}$/.test(req.body?.page ?? "") ? req.body.page : "/";
+    const history = (Array.isArray(req.body?.history) ? req.body.history : [])
+      .filter((m: any) => (m?.role === "user" || m?.role === "assistant") && typeof m.content === "string")
+      .slice(-6)
+      .map((m: any) => ({ role: m.role, content: m.content.slice(0, 600) }));
+    const messages = [{ role: "system", content: buildPrompt(message, page) }, ...history, { role: "user", content: message }];
 
-    const history = Array.isArray(req.body?.history)
-      ? req.body.history
-          .slice(-8)
-          .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-          .map((m: any) => ({ role: m.role, content: m.content.toString().slice(0, 1000) }))
-      : [];
-
-    const messages = [
-      { role: "system", content: CHAT_SYSTEM_PROMPT },
-      ...history,
-      { role: "user", content: message },
-    ];
-
-    try {
-      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${key}`,
-        },
-        body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
-          messages,
-          max_tokens: 350,
-          temperature: 0.6,
-        }),
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error("Groq API error:", errorText);
-        return res.status(502).json({ error: "Upstream error", detail: errorText.slice(0, 200) });
+    for (const model of new Set(LAURA_MODELS)) {
+      try {
+        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+          body: JSON.stringify({
+            model, messages, temperature: 0.4, max_completion_tokens: 900,
+            ...(model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok) {
+          console.error(`Groq ${model} returned ${response.status}:`, (await response.text()).slice(0, 300));
+          if (response.status === 401) break;
+          continue;
+        }
+        const data = (await response.json()) as any;
+        const reply = data.choices?.[0]?.message?.content?.trim();
+        if (reply) return res.json({ reply, actions: looksLikeJob(message) ? jobAnswer(message).actions : actionsFor(message), by: "model" });
+      } catch (error) {
+        console.error(`Groq ${model} failed:`, error);
+        break; // a timeout: don't make the visitor wait for a second one
       }
-
-      const data = await response.json() as any;
-      const reply = data.choices?.[0]?.message?.content?.trim() ?? "";
-      if (!reply) {
-        return res.status(502).json({ error: "Empty reply" });
-      }
-      res.json({ reply });
-    } catch (error) {
-      console.error("Groq fetch error:", error);
-      res.status(502).json({ error: "Failed to reach Groq API" });
     }
+    return res.status(502).json({ error: "Assistant unavailable" });
   });
 
   // Mount the router at both paths to support local dev and Netlify functions

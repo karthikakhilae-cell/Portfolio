@@ -1,12 +1,22 @@
 ﻿import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Instagram, ArrowRight, Loader2 } from "lucide-react";
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { SOCIAL_LINKS } from "../constants";
 
 export default function Contact() {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
+
+  // A message Laura started, if the visitor asked her to. They still send it themselves.
+  useEffect(() => {
+    try {
+      const draft = sessionStorage.getItem("laura-draft");
+      if (!draft) return;
+      sessionStorage.removeItem("laura-draft");
+      setFormState((f) => (f.message ? f : { ...f, message: draft }));
+    } catch { /* storage blocked: start empty */ }
+  }, []);
 
   const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();

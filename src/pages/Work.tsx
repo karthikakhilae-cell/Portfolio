@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { PROJECTS as STATIC_PROJECTS, SOCIAL_LINKS } from "../constants";
 import { ArrowRight, BarChart3, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import ProjectCover from "../components/ProjectCover";
 
 const ONGOING_PROJECT_IDS = new Set([
   "laura-telegram-agent",
@@ -67,14 +68,14 @@ export default function Work() {
             >
             <Link to={`/work/${project.id}`} className="block">
               <div className="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3]">
-                <motion.img
+                {project.image ? <motion.img
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.6 }}
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover transition-all duration-700"
                   referrerPolicy="no-referrer"
-                />
+                /> : <ProjectCover id={project.id} />}
                 <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/10 transition-colors duration-500" />
                 {ONGOING_PROJECT_IDS.has(project.id) && (
                   <div className="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.18em] text-white shadow-2xl shadow-black/20 backdrop-blur-md">

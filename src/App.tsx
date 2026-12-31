@@ -23,16 +23,26 @@ import Store from "./pages/Store";
 import Contact from "./pages/Contact";
 import HireMe from "./pages/HireMe";
 import ProjectDetail from "./pages/ProjectDetail";
+import Planning from "./pages/Planning";
+import SchedulePage from "./pages/SchedulePage";
+import Systems from "./pages/Systems";
+import SystemDetail from "./pages/SystemDetail";
+import { useSeo } from "./lib/useSeo";
 import NotFound from "./pages/NotFound";
 
 function AnimatedRoutes() {
   const location = useLocation();
-  
+  useSeo();
+
   const element = useRoutes([
     { path: "/", element: <PageTransition><Landing /></PageTransition> },
     { path: "/home", element: <PageTransition><Home /></PageTransition> },
     { path: "/work", element: <PageTransition><Work /></PageTransition> },
     { path: "/work/:id", element: <PageTransition><ProjectDetail /></PageTransition> },
+    { path: "/planning", element: <PageTransition><Planning /></PageTransition> },
+    { path: "/schedule-check", element: <PageTransition><SchedulePage /></PageTransition> },
+    { path: "/data-centre", element: <PageTransition><Systems /></PageTransition> },
+    { path: "/data-centre/:id", element: <PageTransition><SystemDetail /></PageTransition> },
     { path: "/dashboard", element: <PageTransition><Dashboard /></PageTransition> },
     { path: "/lab", element: <PageTransition><Lab /></PageTransition> },
     { path: "/about", element: <PageTransition><About /></PageTransition> },

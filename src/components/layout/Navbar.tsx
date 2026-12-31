@@ -10,11 +10,13 @@ import { useTheme } from "../../hooks/useTheme";
 const PRIMARY_LINKS = [
   { name: "Home", path: "/home" },
   { name: "Work", path: "/work" },
+  { name: "Planning", path: "/planning" },
   { name: "About", path: "/about" },
   { name: "Contact", path: "/contact" },
 ];
 
 const MORE_GROUPS = [
+  { group: "Planning & data centres", links: [{ name: "Career & 4D", path: "/planning" }, { name: "Schedule checker", path: "/schedule-check" }, { name: "Data centres", path: "/data-centre" }] },
   { group: "Work", links: [{ name: "Dashboard", path: "/dashboard" }, { name: "Lab", path: "/lab" }] },
   { group: "Writing", links: [{ name: "Thinking", path: "/thinking" }, { name: "Blogs", path: "/blogs" }, { name: "Journal", path: "/journal" }] },
   { group: "Explore", links: [{ name: "Life", path: "/life" }, { name: "Arts", path: "/arts" }, { name: "Store", path: "/store" }] },

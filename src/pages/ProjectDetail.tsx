@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { PROJECTS } from "../constants";
+import ProjectCover from "../components/ProjectCover";
 import { ArrowLeft, ExternalLink, Github, Loader2 } from "lucide-react";
 
 type Project = (typeof PROJECTS)[number];
@@ -77,12 +78,12 @@ export default function ProjectDetail() {
 
         {/* Hero image */}
         <div className="relative overflow-hidden rounded-2xl mb-10 aspect-[16/9]">
-          <img
+          {project.image ? <img
             src={project.image}
             alt={project.title}
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
-          />
+          /> : <ProjectCover id={project.id} />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           <div className="absolute bottom-6 left-6 text-white/60 font-display text-lg">
             {project.year}
@@ -140,7 +141,7 @@ export default function ProjectDetail() {
         ) : (
           <div className="mb-16 border-t border-ink/10 pt-10">
             <p className="text-sm text-muted">
-              No README found in this repository yet.
+              {project.link.includes("github.com") ? "No README found in this repository yet." : "The full write-up is on Medium."}
             </p>
           </div>
         )}
@@ -153,10 +154,16 @@ export default function ProjectDetail() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-[10px] font-bold uppercase tracking-widest text-white shadow-xl shadow-ink/10 transition-all duration-500 hover:bg-accent"
           >
-            <Github className="w-4 h-4" />
-            View Source on GitHub
+            {project.link.includes("github.com") && <Github className="w-4 h-4" />}
+            {project.link.includes("github.com") ? "View Source on GitHub" : "Read the write-up"}
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
+          {project.article && (
+            <a href={project.article} target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-widest text-accent hover:text-ink transition-colors">Read the write-up</a>
+          )}
+          {project.id === "p6-schedule-health-checker" && (
+            <Link to="/schedule-check" className="text-xs font-bold uppercase tracking-widest text-accent hover:text-ink transition-colors">Try it in your browser</Link>
+          )}
           <Link
             to="/work"
             className="text-xs font-bold uppercase tracking-widest text-muted hover:text-accent transition-colors"

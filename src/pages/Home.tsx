@@ -315,6 +315,9 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {[
             { to: "/work", title: "Work", desc: "Selected professional projects and case studies.", tint: "bg-white" },
+            { to: "/planning", title: "Planning", desc: "My career on a schedule, delay risk, and a 4D data centre.", tint: "bg-accent/10" },
+            { to: "/schedule-check", title: "P6 checker", desc: "Test a Primavera P6 schedule in your browser.", tint: "bg-[#267365]/10" },
+            { to: "/data-centre", title: "Data centres", desc: "Cooling, power and controls explained in 3D.", tint: "bg-[#314E52]/10" },
             { to: "/dashboard", title: "Dashboards", desc: "Live, interactive Power BI and data science dashboards.", tint: "bg-[#314E52]/10" },
             { to: "/blogs", title: "Blogs", desc: "Long-form articles and technical deep-dives.", tint: "bg-[#267365]/10" },
             { to: "/lab", title: "Lab", desc: "Experiments, technical ideas, and raw prototypes.", tint: "bg-[#C06C54]/12" },
