@@ -354,8 +354,7 @@ export function createExpressApp() {
 
     let readme: string | null = null;
     try {
-      const repoPath = new URL(project.link).pathname.replace(/^\//, "");
-      readme = await fetchRepoReadme(repoPath);
+      if (project.link.startsWith("https://github.com/")) readme = await fetchRepoReadme(new URL(project.link).pathname.slice(1));
     } catch (error) {
       console.error("Error fetching README:", error);
     }

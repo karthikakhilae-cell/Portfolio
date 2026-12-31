@@ -138,7 +138,7 @@ export default function ProjectDetail() {
               {readme}
             </ReactMarkdown>
           </article>
-        ) : (
+        ) : project.link && (
           <div className="mb-16 border-t border-ink/10 pt-10">
             <p className="text-sm text-muted">
               {project.link.includes("github.com") ? "No README found in this repository yet." : "The full write-up is on Medium."}
@@ -148,7 +148,7 @@ export default function ProjectDetail() {
 
         {/* GitHub CTA */}
         <div className="border-t border-ink/10 pt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <a
+          {project.link && <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
@@ -157,7 +157,7 @@ export default function ProjectDetail() {
             {project.link.includes("github.com") && <Github className="w-4 h-4" />}
             {project.link.includes("github.com") ? "View Source on GitHub" : "Read the write-up"}
             <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          </a>}
           {project.article && (
             <a href={project.article} target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-widest text-accent hover:text-ink transition-colors">Read the write-up</a>
           )}

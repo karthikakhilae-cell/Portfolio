@@ -120,7 +120,7 @@ export const PAGES: PageMeta[] = [
       {
         "@type": p.link.includes("github.com") ? "SoftwareSourceCode" : "CreativeWork", name: p.title, description: p.description,
         url: `${SITE}/work/${p.id}`, author: PERSON, keywords: p.tags.join(", "),
-        ...(p.link.includes("github.com") ? { codeRepository: p.link } : { sameAs: p.link }),
+        ...(p.link.includes("github.com") ? { codeRepository: p.link } : p.link ? { sameAs: p.link } : {}),
         ...(p.released ? { datePublished: p.released } : {}),
       },
     ],

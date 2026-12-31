@@ -9,7 +9,7 @@ export interface Project {
   description: string;
   year: string;
   tags: string[];
-  /** GitHub repository, or the write-up when there is no public repo. */
+  /** GitHub repository, or the write-up when there is no public repo. Empty when neither is public. */
   link: string;
   article?: string;
   /** Without one, the card draws its own cover. */
@@ -171,7 +171,7 @@ export const PROJECTS: Project[] = [
       "DirectLake",
       "Power BI"
     ],
-    link: "https://github.com/akhilkarthik/Enterprise-Fabric-Data-Lakehouse",
+    link: "",
     group: "archive"
   },
   {
@@ -188,7 +188,7 @@ export const PROJECTS: Project[] = [
       "ETL/ELT",
       "Data Architectures"
     ],
-    link: "https://github.com/akhilkarthik/Enterprise-Database-Optimization",
+    link: "",
     group: "archive"
   },
   {
