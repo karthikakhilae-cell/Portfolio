@@ -80,7 +80,7 @@ export const PAGES: PageMeta[] = [
   },
   {
     path: "/about",
-    title: `About ${NAME}, Planning Engineer at ALEC`,
+    title: `About ${NAME}, Planning Engineer in Abu Dhabi`,
     description: "Mechanical engineer turned data analyst turned planning engineer. Career, skills and IBM data science credentials of Akhil Karthik, Abu Dhabi.",
     schema: [crumbs(["Home", "/home"], ["About", "/about"])],
   },

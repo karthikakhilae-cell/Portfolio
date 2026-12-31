@@ -35,7 +35,7 @@ export default function About() {
           </h1>
           <div className="space-y-6 md:space-y-8 opacity-70 leading-relaxed text-base md:text-lg font-light">
             <p>
-              I'm a planning engineer at ALEC in Abu Dhabi, working on a large data centre project from procurement to testing, commissioning and handover. Before that, at NSH on the Borouge 4 petrochemical expansion, I maintained Primavera P6 master schedules for an AED 6 billion programme with more than 15,000 activities, and cut the weekly progress report from three days to four hours.
+              I'm a planning engineer in Abu Dhabi, working on a large data centre project from procurement to testing, commissioning and handover. Before that, on a petrochemical expansion, I maintained Primavera P6 master schedules for an AED 6 billion programme with more than 15,000 activities, and cut the weekly progress report from three days to four hours.
             </p>
             <p>
               As an AI ML Data Science curator and designer with experience, I approach every project with the rigor of an archivist and the soul of an artist. My work is defined by a commitment to silence in a world of digital noise.
