@@ -24,6 +24,7 @@ import Contact from "./pages/Contact";
 import HireMe from "./pages/HireMe";
 import ProjectDetail from "./pages/ProjectDetail";
 import Planning from "./pages/Planning";
+import DataLab from "./pages/DataLab";
 import SchedulePage from "./pages/SchedulePage";
 import Systems from "./pages/Systems";
 import SystemDetail from "./pages/SystemDetail";
@@ -40,6 +41,7 @@ function AnimatedRoutes() {
     { path: "/work", element: <PageTransition><Work /></PageTransition> },
     { path: "/work/:id", element: <PageTransition><ProjectDetail /></PageTransition> },
     { path: "/planning", element: <PageTransition><Planning /></PageTransition> },
+    { path: "/data-3d", element: <PageTransition><DataLab /></PageTransition> },
     { path: "/schedule-check", element: <PageTransition><SchedulePage /></PageTransition> },
     { path: "/data-centre", element: <PageTransition><Systems /></PageTransition> },
     { path: "/data-centre/:id", element: <PageTransition><SystemDetail /></PageTransition> },

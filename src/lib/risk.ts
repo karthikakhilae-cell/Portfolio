@@ -31,6 +31,8 @@ export interface RiskResult {
   onTime: number;
   p50Week: number;
   p80Week: number;
+  /** The same date before rounding up to a week, for drawing a smooth surface. */
+  p80Days: number;
   bins: { week: number; share: number }[];
   driver: { name: string; critical: number };
 }
@@ -104,6 +106,7 @@ export function simulate(supply: number, site: number): RiskResult {
     onTime: (totals.filter((t) => t <= planned).length / RUNS) * 100,
     p50Week: at(0.5),
     p80Week: at(0.8),
+    p80Days: totals[Math.floor(RUNS * 0.8)],
     bins,
     driver: { name: PROGRAMME[top].name, critical: (critical[top] / RUNS) * 100 },
   };

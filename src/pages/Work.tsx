@@ -55,6 +55,14 @@ export default function Work() {
           View Dashboard analysis
           <ArrowRight className="w-4 h-4" />
         </Link>
+        <Link
+          to="/data-3d"
+          className="mt-4 sm:ml-4 inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-[10px] font-bold uppercase tracking-widest text-white shadow-xl shadow-accent/20 transition-all duration-500 hover:bg-ink"
+        >
+          <Sparkles className="w-4 h-4" />
+          See my data in 3D
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </motion.div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-y-16">

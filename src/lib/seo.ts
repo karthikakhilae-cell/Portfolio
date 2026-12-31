@@ -61,6 +61,12 @@ export const PAGES: PageMeta[] = [
     ],
   },
   {
+    path: "/data-3d",
+    title: `Data Science in 3D: ML, Telemetry and a Live GPT | ${NAME}`,
+    description: "Clustering, F1 telemetry, a small GPT, a rocket landing model and schedule risk, drawn in 3D from Akhil Karthik's own projects.",
+    schema: [crumbs(["Home", "/home"], ["Data in 3D", "/data-3d"])],
+  },
+  {
     path: "/schedule-check",
     title: `Free Primavera P6 Schedule Checker (DCMA, XER) | ${NAME}`,
     description: "Check a Primavera P6 XER file online for free. Ten checks from the DCMA 14-point method, scored out of 100. Runs in your browser, nothing is uploaded.",

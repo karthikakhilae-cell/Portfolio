@@ -42,6 +42,10 @@ const CHUNKS: Chunk[] = [
     text: "A free checker on this site. Drop in a Primavera P6 XER file and it runs ten checks from the DCMA 14-point method and scores the schedule out of 100. The file stays in the browser.",
   },
   {
+    title: "Data science in 3D", path: "/data-3d", words: "machine learning clustering k-means spotify songs f1 telemetry monza minigpt language model transformer falcon rocket landing 3d visualisation data science",
+    text: "The Data in 3D page draws five of his projects with particles: 952 songs grouped by k-means, a real Monza lap, a small MiniGPT running in the browser, a landing model trained live on 90 Falcon 9 launches, and a landscape of schedule delay risk.",
+  },
+  {
     title: "Delay simulator and 4D model", path: "/planning", words: "simulation monte carlo risk forecast probability 3d 4d model p80",
     text: "The planning page runs an example data centre programme 5,000 times to show which finish date is realistic, and a 3D model builds the same programme week by week. The durations are made up for the demo.",
   },
