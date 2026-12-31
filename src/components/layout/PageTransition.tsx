@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, Suspense } from "react";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -13,7 +13,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
-      {children}
+      <Suspense fallback={<div className="min-h-screen" />}>{children}</Suspense>
     </motion.div>
   );
 }

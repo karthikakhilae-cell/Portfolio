@@ -7,6 +7,7 @@ import AntigravitySkills from "../components/home/AntigravitySkills";
 import AnalyticsVisuals from "../components/home/AnalyticsVisuals";
 import Card3D from "../components/3d/Card3D";
 import CircuitLines from "../components/decor/CircuitLines";
+import { emailInstead, NOT_SENT } from "../lib/contact";
 
 const PROCESS_STEPS = [
   { n: "01", icon: Search, title: "Discover", desc: "Understand the data, the business question, and what success actually looks like." },
@@ -59,16 +60,14 @@ export default function Home() {
         body: JSON.stringify({ ...formState, type: "inquiry" }),
       });
 
-      const data = await response.json();
-
       if (response.ok) {
         setSubmitStatus({ type: "success", message: "Thank you! Your inquiry has been submitted." });
         setFormState({ name: "", email: "", message: "" });
       } else {
-        setSubmitStatus({ type: "error", message: data.error || "Something went wrong. Please try again." });
+        setSubmitStatus({ type: "error", message: NOT_SENT });
       }
     } catch (error) {
-      setSubmitStatus({ type: "error", message: "Failed to connect to the server. Please check your connection." });
+      setSubmitStatus({ type: "error", message: NOT_SENT });
     } finally {
       setIsSubmitting(false);
     }
@@ -197,7 +196,7 @@ export default function Home() {
               variant: "dark"
             },
             {
-              to: "https://github.com/akhilkarthik/Enterprise-Fabric-Data-Lakehouse", external: true,
+              to: "/work/fabric-lakehouse", external: false,
               tag: "Microsoft Fabric · Spark",
               title: "Enterprise Lakehouse",
               desc: "End-to-end data platform on Microsoft Fabric — Synapse Spark pipelines, Delta Lakehouse, DirectLake Power BI semantic models.",
@@ -422,6 +421,7 @@ export default function Home() {
             {submitStatus && (
               <div className={`text-xs font-bold uppercase tracking-widest p-6 rounded-2xl ${submitStatus.type === "success" ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600"}`}>
                 {submitStatus.message}
+                {submitStatus.type === "error" && <a href={emailInstead(formState)} className="block mt-2 underline underline-offset-4">Send it by email instead</a>}
               </div>
             )}
 

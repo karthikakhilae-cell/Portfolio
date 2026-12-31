@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, useRoutes } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import { cloneElement, ReactElement } from "react";
+import { cloneElement, lazy, ReactElement } from "react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/layout/ScrollToTop";
@@ -23,13 +23,15 @@ import Store from "./pages/Store";
 import Contact from "./pages/Contact";
 import HireMe from "./pages/HireMe";
 import ProjectDetail from "./pages/ProjectDetail";
-import Planning from "./pages/Planning";
-import DataLab from "./pages/DataLab";
-import SchedulePage from "./pages/SchedulePage";
-import Systems from "./pages/Systems";
-import SystemDetail from "./pages/SystemDetail";
 import { useSeo } from "./lib/useSeo";
 import NotFound from "./pages/NotFound";
+
+// The larger pages load when they are opened, so the first page stays light.
+const Planning = lazy(() => import("./pages/Planning"));
+const DataLab = lazy(() => import("./pages/DataLab"));
+const SchedulePage = lazy(() => import("./pages/SchedulePage"));
+const Systems = lazy(() => import("./pages/Systems"));
+const SystemDetail = lazy(() => import("./pages/SystemDetail"));
 
 function AnimatedRoutes() {
   const location = useLocation();

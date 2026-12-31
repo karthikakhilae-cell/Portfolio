@@ -82,6 +82,10 @@ function repoToProject(repo: any) {
 }
 
 async function fetchRepoReadme(repoPath: string) {
+  // The raw file has no hourly limit. The API's limit is shared with every other site on the same server.
+  const raw = await fetch(`https://raw.githubusercontent.com/${repoPath}/HEAD/README.md`);
+  if (raw.ok) return raw.text();
+
   const response = await fetch(`https://api.github.com/repos/${repoPath}/readme`, {
     headers: githubHeaders("application/vnd.github.v3.raw"),
   });
@@ -283,11 +287,14 @@ export function createExpressApp() {
         body: JSON.stringify(req.body),
       });
 
-      if (response.ok) {
+      // Apps Script answers 200 with a web page when the script fails or wants a sign-in
+      const answer = await response.text();
+      const refused = /<title>(Error|Page not found)|errorMessage|accounts\.google\.com|"(result|status)"\s*:\s*"error"/i.test(answer);
+
+      if (response.ok && !refused) {
         res.status(200).json({ success: true, message: "Inquiry submitted successfully!" });
       } else {
-        const errorText = await response.text();
-        console.error("Apps Script Error:", errorText);
+        console.error("Apps Script Error:", response.status, answer.slice(0, 500));
         res.status(500).json({ error: "Failed to submit to Apps Script" });
       }
     } catch (error) {

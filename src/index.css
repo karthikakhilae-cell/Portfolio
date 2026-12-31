@@ -134,7 +134,7 @@ html.dark .bg-white.blur-\[100px\] {
   html.dark .prose pre {
     background: rgba(240, 237, 232, 0.04);
   }
-  .prose pre code {
+  .prose pre code, html.dark .prose pre code {
     background: none;
     padding: 0;
   }
@@ -143,6 +143,16 @@ html.dark .bg-white.blur-\[100px\] {
     height: auto;
     border-radius: 0.75rem;
     margin: 1.5em 0;
+  }
+  .prose .readme-title {
+    font-size: 2rem;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .prose .readme-badge {
+    display: inline-block;
+    border-radius: 0.25rem;
+    margin: 0 0.4rem 0.4rem 0;
   }
   .prose table {
     width: 100%;

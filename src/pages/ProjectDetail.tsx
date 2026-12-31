@@ -1,10 +1,11 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import ReactMarkdown from "react-markdown";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { PROJECTS } from "../constants";
-import ProjectCover from "../components/ProjectCover";
+import ProjectPicture from "../components/ProjectPicture";
 import { ArrowLeft, ExternalLink, Github, Loader2 } from "lucide-react";
+
+const Readme = lazy(() => import("../components/Readme"));
 
 type Project = (typeof PROJECTS)[number];
 
@@ -78,12 +79,7 @@ export default function ProjectDetail() {
 
         {/* Hero image */}
         <div className="relative overflow-hidden rounded-2xl mb-10 aspect-[16/9]">
-          {project.image ? <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          /> : <ProjectCover id={project.id} />}
+          <ProjectPicture id={project.id} title={project.title} src={project.image} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           <div className="absolute bottom-6 left-6 text-white/60 font-display text-lg">
             {project.year}
@@ -123,25 +119,12 @@ export default function ProjectDetail() {
           </div>
         ) : readme ? (
           <article className="prose prose-neutral dark:prose-invert max-w-none mb-16 border-t border-ink/10 pt-10 prose-headings:font-display prose-headings:font-normal prose-a:text-accent prose-img:rounded-xl prose-pre:bg-ink/5 prose-pre:text-sm prose-code:text-accent/80 prose-code:text-sm">
-            <ReactMarkdown
-              components={{
-                img: ({ node, ...props }) => (
-                  <img
-                    {...props}
-                    className="w-full rounded-xl my-6"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
-                ),
-              }}
-            >
-              {readme}
-            </ReactMarkdown>
+            <Suspense fallback={null}><Readme text={readme} link={project.link} /></Suspense>
           </article>
         ) : project.link && (
           <div className="mb-16 border-t border-ink/10 pt-10">
             <p className="text-sm text-muted">
-              {project.link.includes("github.com") ? "No README found in this repository yet." : "The full write-up is on Medium."}
+              {project.link.includes("github.com") ? "The code and notes are on GitHub." : "The full write-up is on Medium."}
             </p>
           </div>
         )}

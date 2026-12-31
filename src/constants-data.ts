@@ -309,7 +309,6 @@ export const PROJECTS: Project[] = [
     category: "Machine Learning",
     summary: "Real-time face detection powered by Python and OpenCV.",
     description: "Computer vision project implementing real-time face detection using Python and OpenCV libraries.",
-    image: "https://home.dartmouth.edu/sites/home/files/styles/16_9_lg/public/2023-11/AI_face_recognition_technology.jpg?h=0a8b6f8b&itok=n7x7WDVk",
     year: "2021",
     tags: [
       "Python",
