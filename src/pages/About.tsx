@@ -63,7 +63,7 @@ export default function About() {
 
           <Link
             to="/planning"
-            className="mt-12 md:mt-16 inline-flex items-center gap-4 rounded-full bg-white px-8 py-4 text-xs font-bold uppercase tracking-widest text-[#141310] hover:bg-accent hover:text-white transition-all duration-500"
+            className="mt-12 md:mt-16 inline-flex items-center gap-4 rounded-full bg-[#F2F0E8] px-8 py-4 text-xs font-bold uppercase tracking-widest text-[#141310] hover:bg-accent hover:text-white transition-all duration-500"
           >
             See my planning work <ArrowRight className="w-4 h-4" />
           </Link>
