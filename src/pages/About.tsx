@@ -1,8 +1,16 @@
 import { motion } from "framer-motion";
 import { Suspense, lazy } from "react";
+import { ArrowRight, CalendarRange } from "lucide-react";
+import { Link } from "react-router-dom";
 import { SKILLS, PROFILE_PIC } from "../constants";
 
 const NeuralBackground = lazy(() => import("../components/3d/NeuralBackground"));
+
+const PLANNING = {
+  name: "Planning & Project Controls",
+  icon: <CalendarRange className="w-4 h-4" />,
+  items: ["Primavera P6 (EPPM & Professional)", "Critical Path & Baselines", "Earned Value (EVM)", "Delay Analysis & EOT", "Procurement to Handover"],
+};
 
 export default function About() {
   return (
@@ -27,6 +35,9 @@ export default function About() {
           </h1>
           <div className="space-y-6 md:space-y-8 opacity-70 leading-relaxed text-base md:text-lg font-light">
             <p>
+              I'm a planning engineer at ALEC in Abu Dhabi, working on a large data centre project from procurement to testing, commissioning and handover. Before that, at NSH on the Borouge 4 petrochemical expansion, I maintained Primavera P6 master schedules for an AED 6 billion programme with more than 15,000 activities, and cut the weekly progress report from three days to four hours.
+            </p>
+            <p>
               As an AI ML Data Science curator and designer with experience, I approach every project with the rigor of an archivist and the soul of an artist. My work is defined by a commitment to silence in a world of digital noise.
             </p>
             <p>
@@ -35,7 +46,7 @@ export default function About() {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 mt-12 md:mt-16">
-            {SKILLS.map(skill => (
+            {[PLANNING, ...SKILLS].map(skill => (
               <div key={skill.name} className="space-y-3 md:space-y-4">
                 <div className="flex items-center gap-2 text-accent">
                   {skill.icon}
@@ -49,6 +60,13 @@ export default function About() {
               </div>
             ))}
           </div>
+
+          <Link
+            to="/planning"
+            className="mt-12 md:mt-16 inline-flex items-center gap-4 rounded-full bg-white px-8 py-4 text-xs font-bold uppercase tracking-widest text-[#141310] hover:bg-accent hover:text-white transition-all duration-500"
+          >
+            See my planning work <ArrowRight className="w-4 h-4" />
+          </Link>
         </motion.div>
         
         <motion.div 
