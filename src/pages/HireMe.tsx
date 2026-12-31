@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap, Target, BarChart3, Layers, Loader2, Brain, Copy, Check, FileText, ChevronDown } from "lucide-react";
 import { useState, FormEvent, useRef, useEffect } from "react";
 import { SOCIAL_LINKS } from "../constants";
+import { emailInstead, NOT_SENT } from "../lib/contact";
 
 const PROJECT_TYPES = [
   "Data Analytics",
@@ -96,10 +97,10 @@ export default function HireMe() {
         setSubmitStatus({ type: "success", message: "Inquiry sent! I'll get back to you within 48 hours." });
         setFormState({ name: "", email: "", project: "Data Analytics", message: "" });
       } else {
-        setSubmitStatus({ type: "error", message: "Something went wrong. Please try again." });
+        setSubmitStatus({ type: "error", message: NOT_SENT });
       }
     } catch (error) {
-      setSubmitStatus({ type: "error", message: "Failed to connect. Please check your connection." });
+      setSubmitStatus({ type: "error", message: NOT_SENT });
     } finally {
       setIsSubmitting(false);
     }
@@ -347,6 +348,7 @@ export default function HireMe() {
             {submitStatus && (
               <div className={`text-xs font-bold uppercase tracking-widest p-6 rounded-2xl ${submitStatus.type === "success" ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600"}`}>
                 {submitStatus.message}
+                {submitStatus.type === "error" && <a href={emailInstead(formState)} className="block mt-2 underline underline-offset-4">Send it by email instead</a>}
               </div>
             )}
 

@@ -10,12 +10,15 @@ import { useTheme } from "../../hooks/useTheme";
 const PRIMARY_LINKS = [
   { name: "Home", path: "/home" },
   { name: "Work", path: "/work" },
+  { name: "Planning", path: "/planning" },
+  { name: "Data in 3D", path: "/data-3d" },
   { name: "About", path: "/about" },
   { name: "Contact", path: "/contact" },
 ];
 
 const MORE_GROUPS = [
-  { group: "Work", links: [{ name: "Dashboard", path: "/dashboard" }, { name: "Lab", path: "/lab" }] },
+  { group: "Planning & data centres", links: [{ name: "Career & 4D", path: "/planning" }, { name: "Schedule checker", path: "/schedule-check" }, { name: "Data centres", path: "/data-centre" }] },
+  { group: "Work", links: [{ name: "Data in 3D", path: "/data-3d" }, { name: "Dashboard", path: "/dashboard" }, { name: "Lab", path: "/lab" }] },
   { group: "Writing", links: [{ name: "Thinking", path: "/thinking" }, { name: "Blogs", path: "/blogs" }, { name: "Journal", path: "/journal" }] },
   { group: "Explore", links: [{ name: "Life", path: "/life" }, { name: "Arts", path: "/arts" }, { name: "Store", path: "/store" }] },
 ];
@@ -28,8 +31,9 @@ export default function Navbar() {
   const { theme, toggle } = useTheme();
   const isLandingPage = location.pathname === "/";
   // pages with a dark hero: navbar needs light text until it gains its own bg
-  const onDarkPage = location.pathname === "/about";
-  const lightText = onDarkPage && !scrolled;
+  const onDarkPage = location.pathname === "/about" || location.pathname === "/data-3d";
+  const darkBar = location.pathname === "/data-3d";
+  const lightText = onDarkPage && (!scrolled || darkBar);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -44,7 +48,7 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 w-full z-50 px-4 sm:px-8 md:px-12 lg:px-16 flex justify-between items-center transition-all duration-500 ${
           scrolled
-            ? "py-3 md:py-4 bg-bg/95 backdrop-blur-xl border-b border-line/10 shadow-sm"
+            ? `py-3 md:py-4 backdrop-blur-xl border-b shadow-sm ${darkBar ? "bg-[#100F0C]/80 border-white/10" : "bg-bg/95 border-line/10"}`
             : "py-5 md:py-7 bg-transparent border-b border-transparent"
         }`}
       >

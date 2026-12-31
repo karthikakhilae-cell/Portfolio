@@ -1,4 +1,4 @@
-import { useRef, useMemo, useState, useEffect, Suspense } from "react";
+import { Component, ReactNode, useRef, useMemo, useState, useEffect, Suspense } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -9,6 +9,8 @@ const ACCENT_BRIGHT = new THREE.Color("#D8D8AC");
 const CREAM = new THREE.Color("#F0EDE8");
 const FOG_COLOR = new THREE.Color("#131209"); // deep-water dark, warm-tinted
 
+// Saved without Draco compression, so it needs no decoder. Draco files make drei fetch one
+// from gstatic.com, and where that's blocked the jellyfish never appears.
 const MODEL_URL = "/jellyfish.glb";
 
 // ══════════════════════════════════════════════════════════════════
@@ -146,7 +148,7 @@ function makeSwayMaterial(
 // ══════════════════════════════════════════════════════════════════
 
 function BlenderJellyfish({ dim = 1 }: { dim?: number }) {
-  const { scene } = useGLTF(MODEL_URL, true);
+  const { scene } = useGLTF(MODEL_URL, false, false);
   const timeUniform = useMemo(() => ({ value: 0 }), []);
   const bellMats = useRef<THREE.ShaderMaterial[]>([]);
   const organMats = useRef<THREE.MeshBasicMaterial[]>([]);
@@ -228,7 +230,14 @@ function BlenderJellyfish({ dim = 1 }: { dim?: number }) {
   );
 }
 
-useGLTF.preload(MODEL_URL, true);
+useGLTF.preload(MODEL_URL, false, false);
+
+/** If the model can't be downloaded, the ocean carries on without it. */
+class WithoutModel extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? null : this.props.children; }
+}
 
 // ══════════════════════════════════════════════════════════════════
 //  OCEAN ENVIRONMENT
@@ -570,9 +579,14 @@ export default function Hero3D() {
             <GodRays />
             <Plankton count={isMobile ? 250 : 700} />
             <Bubbles count={isMobile ? 35 : 90} />
-            <DistantJelly offset={2.1} depth={-7} scale={0.32} dim={0.3} />
-            {!isMobile && <DistantJelly offset={5.4} depth={-8.5} scale={0.22} dim={0.2} />}
-            <Swimmer isMobile={isMobile} />
+            {/* on their own, so the ocean shows while the model is still loading */}
+            <WithoutModel>
+              <Suspense fallback={null}>
+                <DistantJelly offset={2.1} depth={-7} scale={0.32} dim={0.3} />
+                {!isMobile && <DistantJelly offset={5.4} depth={-8.5} scale={0.22} dim={0.2} />}
+                <Swimmer isMobile={isMobile} />
+              </Suspense>
+            </WithoutModel>
           </ParallaxRig>
         </Suspense>
       </Canvas>

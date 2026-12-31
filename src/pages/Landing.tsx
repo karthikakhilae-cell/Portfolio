@@ -51,7 +51,7 @@ export default function Landing() {
           transition={{ delay: 0.9 }}
           className="text-white/50 text-[10px] sm:text-xs md:text-base uppercase tracking-[0.2em] sm:tracking-[0.4em] mb-12 sm:mb-16 font-light max-w-[280px] sm:max-w-none mx-auto"
         >
-          Data science enthusiast &#x2022; Project Strategist &#x2022; Digital Curator &#x2022; AI ML researcher
+          Planning Engineer &#x2022; Data Science &#x2022; AI
         </motion.p>
 
         <motion.div
@@ -78,14 +78,6 @@ export default function Landing() {
         </motion.div>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.5em] text-white/20 font-bold"
-      >
-        Portfolio 2026
-      </motion.div>
     </main>
   );
 }

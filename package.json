@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/lib/seo.ts --outDir dist-ssr && node scripts/heads.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
@@ -25,6 +25,7 @@
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.13.2",
+    "remark-gfm": "^4.0.1",
     "serverless-http": "^4.0.0",
     "three": "^0.185.1",
     "vite": "^6.2.0"

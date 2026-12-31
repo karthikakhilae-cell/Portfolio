@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { PROJECTS as STATIC_PROJECTS, SOCIAL_LINKS } from "../constants";
 import { ArrowRight, BarChart3, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import ProjectPicture from "../components/ProjectPicture";
 
 const ONGOING_PROJECT_IDS = new Set([
   "laura-telegram-agent",
@@ -54,6 +55,14 @@ export default function Work() {
           View Dashboard analysis
           <ArrowRight className="w-4 h-4" />
         </Link>
+        <Link
+          to="/data-3d"
+          className="mt-4 sm:ml-4 inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-[10px] font-bold uppercase tracking-widest text-white shadow-xl shadow-accent/20 transition-all duration-500 hover:bg-ink"
+        >
+          <Sparkles className="w-4 h-4" />
+          See my data in 3D
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </motion.div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-y-16">
@@ -67,14 +76,7 @@ export default function Work() {
             >
             <Link to={`/work/${project.id}`} className="block">
               <div className="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3]">
-                <motion.img
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.6 }}
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-all duration-700"
-                  referrerPolicy="no-referrer"
-                />
+                <ProjectPicture id={project.id} title={project.title} src={project.image} zoom />
                 <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/10 transition-colors duration-500" />
                 {ONGOING_PROJECT_IDS.has(project.id) && (
                   <div className="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.18em] text-white shadow-2xl shadow-black/20 backdrop-blur-md">

@@ -1,12 +1,23 @@
 ﻿import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Instagram, ArrowRight, Loader2 } from "lucide-react";
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { SOCIAL_LINKS } from "../constants";
+import { emailInstead, NOT_SENT } from "../lib/contact";
 
 export default function Contact() {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
+
+  // A message Laura started, if the visitor asked her to. They still send it themselves.
+  useEffect(() => {
+    try {
+      const draft = sessionStorage.getItem("laura-draft");
+      if (!draft) return;
+      sessionStorage.removeItem("laura-draft");
+      setFormState((f) => (f.message ? f : { ...f, message: draft }));
+    } catch { /* storage blocked: start empty */ }
+  }, []);
 
   const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -20,16 +31,14 @@ export default function Contact() {
         body: JSON.stringify(formState),
       });
 
-      const data = await response.json();
-
       if (response.ok) {
         setSubmitStatus({ type: "success", message: "Thank you! Your inquiry has been submitted." });
         setFormState({ name: "", email: "", message: "" });
       } else {
-        setSubmitStatus({ type: "error", message: data.error || "Something went wrong. Please try again." });
+        setSubmitStatus({ type: "error", message: NOT_SENT });
       }
     } catch (error) {
-      setSubmitStatus({ type: "error", message: "Failed to connect to the server. Please check your connection." });
+      setSubmitStatus({ type: "error", message: NOT_SENT });
     } finally {
       setIsSubmitting(false);
     }
@@ -156,6 +165,7 @@ export default function Contact() {
           {submitStatus && (
             <div className={`text-[10px] font-bold uppercase tracking-widest p-4 rounded-xl ${submitStatus.type === "success" ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600"}`}>
               {submitStatus.message}
+              {submitStatus.type === "error" && <a href={emailInstead(formState)} className="block mt-2 underline underline-offset-4">Send it by email instead</a>}
             </div>
           )}
 

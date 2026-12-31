@@ -7,6 +7,7 @@ import AntigravitySkills from "../components/home/AntigravitySkills";
 import AnalyticsVisuals from "../components/home/AnalyticsVisuals";
 import Card3D from "../components/3d/Card3D";
 import CircuitLines from "../components/decor/CircuitLines";
+import { emailInstead, NOT_SENT } from "../lib/contact";
 
 const PROCESS_STEPS = [
   { n: "01", icon: Search, title: "Discover", desc: "Understand the data, the business question, and what success actually looks like." },
@@ -59,16 +60,14 @@ export default function Home() {
         body: JSON.stringify({ ...formState, type: "inquiry" }),
       });
 
-      const data = await response.json();
-
       if (response.ok) {
         setSubmitStatus({ type: "success", message: "Thank you! Your inquiry has been submitted." });
         setFormState({ name: "", email: "", message: "" });
       } else {
-        setSubmitStatus({ type: "error", message: data.error || "Something went wrong. Please try again." });
+        setSubmitStatus({ type: "error", message: NOT_SENT });
       }
     } catch (error) {
-      setSubmitStatus({ type: "error", message: "Failed to connect to the server. Please check your connection." });
+      setSubmitStatus({ type: "error", message: NOT_SENT });
     } finally {
       setIsSubmitting(false);
     }
@@ -197,7 +196,7 @@ export default function Home() {
               variant: "dark"
             },
             {
-              to: "https://github.com/akhilkarthik/Enterprise-Fabric-Data-Lakehouse", external: true,
+              to: "/work/fabric-lakehouse", external: false,
               tag: "Microsoft Fabric · Spark",
               title: "Enterprise Lakehouse",
               desc: "End-to-end data platform on Microsoft Fabric — Synapse Spark pipelines, Delta Lakehouse, DirectLake Power BI semantic models.",
@@ -315,6 +314,9 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {[
             { to: "/work", title: "Work", desc: "Selected professional projects and case studies.", tint: "bg-white" },
+            { to: "/planning", title: "Planning", desc: "My career on a schedule, delay risk, and a 4D data centre.", tint: "bg-accent/10" },
+            { to: "/schedule-check", title: "P6 checker", desc: "Test a Primavera P6 schedule in your browser.", tint: "bg-[#267365]/10" },
+            { to: "/data-centre", title: "Data centres", desc: "Cooling, power and controls explained in 3D.", tint: "bg-[#314E52]/10" },
             { to: "/dashboard", title: "Dashboards", desc: "Live, interactive Power BI and data science dashboards.", tint: "bg-[#314E52]/10" },
             { to: "/blogs", title: "Blogs", desc: "Long-form articles and technical deep-dives.", tint: "bg-[#267365]/10" },
             { to: "/lab", title: "Lab", desc: "Experiments, technical ideas, and raw prototypes.", tint: "bg-[#C06C54]/12" },
@@ -419,6 +421,7 @@ export default function Home() {
             {submitStatus && (
               <div className={`text-xs font-bold uppercase tracking-widest p-6 rounded-2xl ${submitStatus.type === "success" ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600"}`}>
                 {submitStatus.message}
+                {submitStatus.type === "error" && <a href={emailInstead(formState)} className="block mt-2 underline underline-offset-4">Send it by email instead</a>}
               </div>
             )}
 
